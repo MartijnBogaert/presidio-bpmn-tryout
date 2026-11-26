@@ -70,11 +70,11 @@ def _overlaps(a_start, a_end, b_start, b_end):
     return a_start < b_end and b_start < a_end
 
 
-def _covered(start, end, intervals):
-    """True if [start, end) is fully covered by the union of intervals."""
+def _covered(start, end, intervals, text):
+    """True if [start, end) is covered by the union of intervals; gaps without letters or digits are allowed."""
     pos = start
     for s, e in sorted(intervals):
-        if s > pos:
+        if s > pos and any(c.isalnum() for c in text[pos:s]):
             break
         pos = max(pos, e)
         if pos >= end:
@@ -112,7 +112,11 @@ def match(spans: pd.DataFrame, detections: pd.DataFrame):
         over = _overlapping(det_by_key.get(key), row["start"], row["end"])
         hit.append(len(over) > 0)
         hit_typed.append(bool((over["mapped"] == row["entity"]).any()))
-        full.append(_covered(row["start"], row["end"], list(zip(over.start, over.end))))
+        full.append(
+            _covered(
+                row["start"], row["end"], list(zip(over.start, over.end)), row["text"]
+            )
+        )
     spans = spans.assign(hit=hit, hit_typed=hit_typed, full=full)
 
     tp, tp_typed, gt_entity = [], [], []

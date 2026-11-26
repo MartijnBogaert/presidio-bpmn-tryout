@@ -431,35 +431,42 @@ def dapas_options(setup: str) -> dict:
 
 
 def dapas_configs() -> dict[str, PipelineConfig]:
-    """The DAPAS setups compared in notebook 03, all on one text per diagram (one call each)."""
+    """The DAPAS setups compared in notebook 03, one call per diagram each."""
     base = PipelineConfig(
         detector="dapas",
         scan_text_elements=True,
         whole_document=True,
         document_layout="typed",
     )
+    extras = replace(
+        base,
+        name="dapas tuned + extras",
+        dapas_setup="tuned",
+        belgian_recognizers=True,  # our address, license plate and birth-date patterns
+        extend_names=True,
+        dedup=True,
+        mask_name_parts=True,
+    )
     return {
         "dapas defaults": replace(base, name="dapas defaults", dapas_setup="defaults"),
         "dapas tuned": replace(base, name="dapas tuned", dapas_setup="tuned"),
-        "dapas tuned + extras": replace(
-            base,
-            name="dapas tuned + extras",
-            dapas_setup="tuned",
-            belgian_recognizers=True,  # our address, license plate and birth-date patterns
-            extend_names=True,
-            dedup=True,
-            mask_name_parts=True,
+        "dapas tuned + extras": extras,
+        # every label as its own text, like "per element" for the other models
+        "dapas tuned + extras, per label": replace(
+            extras, name="dapas tuned + extras, per label", whole_document=False
         ),
     }
 
 
-def _detect_dapas(text: str, cfg: PipelineConfig) -> list:
-    """Detections by the DAPAS API, optionally merged with our pattern recognizers."""
+def _detect_dapas(text: str, cfg: PipelineConfig, found: list | None = None) -> list:
+    """Detections by the DAPAS API (or prefetched `found`), optionally merged with our pattern recognizers."""
     import dapas
 
-    STATS["analyze_calls"] += 1
+    if found is None:
+        STATS["analyze_calls"] += 1
+        found = dapas.analyze(text, dapas_options(cfg.dapas_setup))
     results = []
-    for d in dapas.analyze(text, dapas_options(cfg.dapas_setup)):
+    for d in found:
         start, end = d["start"], d["end"]
         if cfg.extend_names and d["entity"] in DAPAS_PERSON_TYPES:
             start, end = extend_name(text, start, end)
@@ -724,9 +731,23 @@ def detect_bpmn(xml: str, cfg: PipelineConfig) -> list:
     if cfg.whole_document:
         return _detect_document(xml, cfg)
     root = ET.fromstring(xml)
+    items = text_elements(root, cfg)
+    batch = None
+    if cfg.detector == "dapas":  # all labels in one API call
+        import dapas
+
+        STATS["analyze_calls"] += 1
+        batch = dapas.analyze_many(
+            [t for *_, t in items], dapas_options(cfg.dapas_setup)
+        )
     detections = []
-    for _, element_id, location, text in text_elements(root, cfg):
-        for d in detect_text(text, cfg):
+    for i, (_, element_id, location, text) in enumerate(items):
+        found = (
+            _detect_dapas(text, cfg, batch[i])
+            if batch is not None
+            else detect_text(text, cfg)
+        )
+        for d in found:
             detections.append({"element_id": element_id, "location": location, **d})
     return detections
 
