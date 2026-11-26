@@ -44,7 +44,8 @@ Take the task `Doorsturen naar Lander Lambrecht`. Possible outcomes:
 From this we report four numbers:
 
 - **Precision**: of everything the system flags, how much is really personal data? (Few false alarms means high precision.)
-- **Fully covered**: how much of the personal data is completely masked?
+- **Fully covered**: how much of the personal data is completely masked? (Two detections with only a space or
+  punctuation between them, like `Inge` + `Lambrecht`, count as fully covered.)
 - **Left after anonymizing**: how much personal data can still be (partly) read in the masked diagram? *This is the
   number that matters most for privacy.*
 - **False alarms**: items a reviewer has to dismiss by hand.
@@ -56,7 +57,7 @@ From this we report four numbers:
 | | Current service |
 |---|---|
 | Precision | 0.62 (more than 1 in 3 alarms is false) |
-| Fully covered | 39% |
+| Fully covered | 40% |
 | **Left after anonymizing** | **60%** |
 
 Why so low? Mainly four reasons:
@@ -96,7 +97,7 @@ the rest followed from what the measurements showed.
 | | Current service | After all steps |
 |---|---|---|
 | Precision | 0.62 | 0.95 |
-| Fully covered | 39% | 98% |
+| Fully covered | 40% | 98% |
 | **Left after anonymizing** | **60%** | **1.5%** |
 | False alarms | 62 | 10 |
 
@@ -159,24 +160,25 @@ Results with all improvements switched on:
 
 | Model | How the text is given | Precision | Fully covered | **Left after anonymizing** | False alarms | Time for 20 diagrams |
 |---|---|---|---|---|---|---|
-| md | per label | 0.953 | 97.6% | 1.5% | 10 | ≈1.7 s |
-| md | one text | 0.990 | 93.7% | 2.0% | 2 | ≈1.1 s |
-| md | one text + element type | 0.980 | 95.6% | 2.4% | 4 | ≈0.6 s |
-| md | flow order | 0.980 | 95.6% | 2.4% | 4 | ≈0.5 s |
-| md | story | 0.961 | 95.1% | 2.4% | 8 | ≈0.7 s |
+| md | per label | 0.953 | 98.0% | 1.5% | 10 | ≈1.7 s |
+| md | one text | 0.990 | 94.1% | 2.0% | 2 | ≈1.1 s |
+| md | one text + element type | 0.980 | 96.1% | 2.4% | 4 | ≈0.6 s |
+| md | flow order | 0.980 | 96.1% | 2.4% | 4 | ≈0.5 s |
+| md | story | 0.961 | 95.6% | 2.4% | 8 | ≈0.7 s |
 | lg | per label | 0.990 | 96.1% | 2.0% | 2 | ≈1.7 s |
 | lg | one text | 1.000 | 95.6% | 2.0% | 0 | ≈1.0 s |
 | lg | one text + element type | 0.980 | 96.1% | 2.4% | 4 | ≈0.6 s |
 | lg | flow order | 0.980 | 96.1% | 2.4% | 4 | ≈0.5 s |
 | lg | story | 0.985 | 97.1% | 2.4% | 3 | ≈0.7 s |
-| transformer | per label | 0.975 | 94.6% | **0.5%** | 5 | ≈19.2 s |
-| transformer | one text | 0.933 | 93.7% | 1.5% | 14 | ≈5.3 s |
-| transformer | one text + element type | 0.930 | 94.6% | 1.5% | 15 | ≈6.9 s |
-| transformer | flow order | 0.900 | 94.6% | 1.0% | 22 | ≈6.7 s |
-| transformer | story | 0.929 | 93.2% | 1.5% | 15 | ≈7.7 s |
-| DAPAS API, defaults | one text + element type | 0.643 | 80.5% | 20.0% | 104 | ≈12.7 s (20 calls) |
-| DAPAS API, tuned | one text + element type | 0.943 | 80.0% | 12.2% | 12 | ≈15.1 s (20 calls) |
-| DAPAS API, tuned + our extras | one text + element type | 0.945 | 89.3% | 3.9% | 12 | ≈17.3 s (20 calls) |
+| transformer | per label | 0.975 | 95.6% | **0.5%** | 5 | ≈19.2 s |
+| transformer | one text | 0.933 | 94.6% | 1.5% | 14 | ≈5.3 s |
+| transformer | one text + element type | 0.930 | 95.6% | 1.5% | 15 | ≈6.9 s |
+| transformer | flow order | 0.900 | 95.6% | 1.0% | 22 | ≈6.7 s |
+| transformer | story | 0.929 | 94.1% | 1.5% | 15 | ≈7.7 s |
+| DAPAS API, defaults | one text + element type | 0.647 | 81.5% | 20.0% | 102 | ≈89 s (20 calls)* |
+| DAPAS API, tuned | one text + element type | 0.943 | 88.3% | 12.2% | 12 | ≈98 s (20 calls)* |
+| DAPAS API, tuned + our extras | one text + element type | 0.945 | 95.1% | 3.9% | 12 | ≈109 s (20 calls)* |
+| DAPAS API, tuned + our extras | per label | 0.962 | 97.6% | 2.4% | 8 | ≈162 s (20 calls)* |
 
 Every model was tested with every way of giving the text, with all improvements switched on (step 11). "Flow order"
 is the one text with element types, ordered along the process; "story" is the same order told in sentences (see
@@ -201,18 +203,22 @@ section 4). Times are for detection only, on a normal laptop without a graphics 
 ### The DAPAS API
 
 DAPAS is a separate PII service for Dutch text (a large transformer model, GLiNER and pattern recognizers behind one
-API). To keep the number of calls low, it got **one call per diagram**, with the whole diagram as one text. We tried
-three setups: its **defaults**; **tuned** for BPMN (only personal-data types, a score threshold of 0.6, our allow-list);
-and **tuned plus our extras** (our address, license-plate and birth-date patterns, and our name handling).
+API). To keep the number of calls low, it got **one call per diagram**. We tried three setups with the whole diagram
+as one text: its **defaults**; **tuned** for BPMN (only personal-data types, a score threshold of 0.6, our allow-list);
+and **tuned plus our extras** (our address, license-plate and birth-date patterns, and our name handling). The last
+setup was also run **per label**: every label as a separate text, still in one call per diagram.
 
 - **The defaults don't suit BPMN:** lanes and departments ("Jeugddienst", "Schepencollege") and town names are flagged
-  as organisations and places, giving 104 false alarms.
-- **Tuned plus our extras is the best DAPAS setup**, but still leaves 3.9% behind, against 1.5% for our pipeline with
-  the current model. It misses phone numbers written with a slash (`016/42.81.31`), takes role words like "Burger" and
+  as organisations and places, giving 102 false alarms.
+- **DAPAS has no address type**, so "tuned" misses all 14 addresses; our address pattern in "extras" fills that gap.
+  That pattern was written for these test diagrams, so the gain will be smaller on real addresses.
+- **Tuned plus our extras, per label, is the best DAPAS setup**: 97.6% fully covered, close to our pipeline (98.0%),
+  but it still leaves 2.4% behind, against 1.5% for our pipeline with the current model. Like the transformer,
+  it raises fewer false alarms per label than in one text (8 instead of 12). It misses phone numbers written with a slash (`016/42.81.31`), takes role words like "Burger" and
   "Bewoner" for persons, and takes case numbers for rijksregisternummers.
-- **Its strength is exactly our weak spot:** first names in short labels ("Marleen - Burgerzaken",
-  "Contact Inge (…)") that none of our models find. Combining DAPAS's first-name detection with our pipeline is worth
-  trying.
+- **Its strength is the transformer's weak spot:** names on their own in short labels ("Marleen - Burgerzaken",
+  "Contact Inge (…)", "dhr. Janssens"). The transformer misses all 8 that DAPAS finds; md per label finds 7 of them,
+  lg per label 5. Combining DAPAS's name detection with the transformer is worth trying.
 
 ---
 
@@ -236,8 +242,10 @@ comes from them, not from the model.
 - **The test diagrams are made up.** The Belgian recognizers were written in the same experiment as the test
   diagrams, so they "know" the formats used. Real diagrams will be messier. **The most important next step is testing
   on real (anonymized) OPH diagrams.**
-- **First names on their own** ("Marleen - Burgerzaken") remain the hardest case. A list of common first names in
-  Belgium could help, whichever model is used
+- **Names on their own** ("Marleen - Burgerzaken") are the hardest to *detect* for our models: of 28, md per label
+  misses 2, lg 3 and the transformer 9, against at most 5 of 67 full names and none of the other personal data. They
+  rarely *leak* (at most 1), because step 11 masks the parts of names found elsewhere in the diagram. DAPAS per label,
+  which uses a list of Belgian first names and surnames, misses only 1 and leaks none.
 
 ---
 

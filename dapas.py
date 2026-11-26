@@ -126,14 +126,22 @@ def entities() -> dict:
 
 def analyze(text: str, options: dict) -> list[dict]:
     """Detections in `text` for the given DAPAS options (see the API's §3 options)."""
-    body = {"texts": [text], **options, "include_analysis": True}
-    row = _request("POST", "/v1/text/mask", json=body).json()[0]
+    return analyze_many([text], options)[0]
+
+
+def analyze_many(texts: list[str], options: dict) -> list[list[dict]]:
+    """Detections per text, in one call."""
+    body = {"texts": texts, **options, "include_analysis": True}
+    rows = _request("POST", "/v1/text/mask", json=body).json()
     return [
-        {
-            "start": d["start"],
-            "end": d["end"],
-            "entity": d["entity_type"],
-            "score": float(d.get("score") or 0),
-        }
-        for d in row.get("detections", [])
+        [
+            {
+                "start": d["start"],
+                "end": d["end"],
+                "entity": d["entity_type"],
+                "score": float(d.get("score") or 0),
+            }
+            for d in row.get("detections", [])
+        ]
+        for row in rows
     ]
