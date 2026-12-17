@@ -133,14 +133,14 @@ Daarna volgt de beslissing: Aanvraag volledig?
 Bij antwoord Ja gaat het verder met stap 2.
 ```
 
-What we found with the **current language model** (md); section 5 repeats this test with the other models:
+What we found with the **current language model** (spaCy md); section 5 repeats this test with the other models:
 
 - **One text is 3–4× faster** (one check per diagram instead of one per label) and gives **fewer false alarms**: in a
   sentence, "Adviezen" and "Opgelet" are no longer mistaken for names.
 - **But some names in short labels get lost.** On its own, `Tom - Burgerzaken` is recognized as a person. Between
   lanes like "Jeugddienst" and "Schepencollege", the model thinks it is an *organisation*, and
   `Dossier Marleen Jacobs` even becomes a *title of a work* (like a book).
-- **The order and the story make no difference, or make it slightly worse.** The current model only looks at a
+- **The order and the story make no difference, or make it slightly worse.** The current model (spaCy md) only looks at a
   few words around each word, so it never "reads" the diagram as a whole. Even right after
   "Betrokken in dit proces: Tom Lemmens.", it still doesn't see that "Tom - Burgerzaken" is a person.
 
@@ -148,33 +148,34 @@ What we found with the **current language model** (md); section 5 repeats this t
 
 ## 5. Does a bigger or smarter language model help?
 
-The part that recognizes names is a **language model**. We compared three:
+The part that recognizes names is a **language model**. We compared three, two from
+spaCy (an open-source language toolkit) and one based on BERTje (a Dutch language model):
 
 | Model | In plain words |
 |---|---|
-| **md** (current) | A quick reader with a small vocabulary. Looks at a few words at a time. 55 MB. |
-| **lg** | The same quick reader with a much bigger vocabulary. 631 MB, just as fast. |
-| **transformer** (BERTje) | A careful reader that takes in the whole sentence at once, the same family of technology as modern AI chatbots, but small and trained only to spot names. 0.5 GB, about 10× slower on a normal computer. |
+| **spaCy md** (current) | A quick reader with a small vocabulary. Looks at a few words at a time. 55 MB. |
+| **spaCy lg** | The same quick reader with a much bigger vocabulary. 631 MB, just as fast. |
+| **BERTje transformer** | A careful reader that takes in the whole sentence at once, the same family of technology as modern AI chatbots, but small and trained only to spot names. 0.5 GB, about 10× slower on a normal computer. |
 
-Results with all improvements switched on:
+Results with all improvements switched on (the best value in each column is bold):
 
 | Model | How the text is given | Precision | Fully covered | **Left after anonymizing** | False alarms | Time for 20 diagrams |
 |---|---|---|---|---|---|---|
-| md | per label | 0.953 | 98.0% | 1.5% | 10 | ≈1.9 s |
-| md | one text | 0.990 | 94.1% | 2.0% | 2 | ≈0.5 s |
-| md | one text + element type | 0.980 | 96.1% | 2.4% | 4 | ≈0.6 s |
-| md | flow order | 0.980 | 96.1% | 2.4% | 4 | ≈0.6 s |
-| md | story | 0.961 | 95.6% | 2.4% | 8 | ≈0.7 s |
-| lg | per label | 0.990 | 96.1% | 2.0% | 2 | ≈2.3 s |
-| lg | one text | 1.000 | 95.6% | 2.0% | 0 | ≈0.5 s |
-| lg | one text + element type | 0.980 | 96.1% | 2.4% | 4 | ≈0.6 s |
-| lg | flow order | 0.980 | 96.1% | 2.4% | 4 | ≈0.6 s |
-| lg | story | 0.985 | 97.1% | 2.4% | 3 | ≈0.7 s |
-| transformer | per label | 0.975 | 95.6% | **0.5%** | 5 | ≈21.5 s |
-| transformer | one text | 0.933 | 94.6% | 1.5% | 14 | ≈6.5 s |
-| transformer | one text + element type | 0.930 | 95.6% | 1.5% | 15 | ≈8.8 s |
-| transformer | flow order | 0.900 | 95.6% | 1.0% | 22 | ≈9.3 s |
-| transformer | story | 0.929 | 94.1% | 1.5% | 15 | ≈10.2 s |
+| spaCy md | per label | 0.953 | **98.0%** | 1.5% | 10 | ≈1.9 s |
+| spaCy md | one text | 0.990 | 94.1% | 2.0% | 2 | **≈0.5 s** |
+| spaCy md | one text + element type | 0.980 | 96.1% | 2.4% | 4 | ≈0.6 s |
+| spaCy md | flow order | 0.980 | 96.1% | 2.4% | 4 | ≈0.6 s |
+| spaCy md | story | 0.961 | 95.6% | 2.4% | 8 | ≈0.7 s |
+| spaCy lg | per label | 0.990 | 96.1% | 2.0% | 2 | ≈2.3 s |
+| spaCy lg | one text | **1.000** | 95.6% | 2.0% | **0** | **≈0.5 s** |
+| spaCy lg | one text + element type | 0.980 | 96.1% | 2.4% | 4 | ≈0.6 s |
+| spaCy lg | flow order | 0.980 | 96.1% | 2.4% | 4 | ≈0.6 s |
+| spaCy lg | story | 0.985 | 97.1% | 2.4% | 3 | ≈0.7 s |
+| BERTje transformer | per label | 0.975 | 95.6% | **0.5%** | 5 | ≈21.5 s |
+| BERTje transformer | one text | 0.933 | 94.6% | 1.5% | 14 | ≈6.5 s |
+| BERTje transformer | one text + element type | 0.930 | 95.6% | 1.5% | 15 | ≈8.8 s |
+| BERTje transformer | flow order | 0.900 | 95.6% | 1.0% | 22 | ≈9.3 s |
+| BERTje transformer | story | 0.929 | 94.1% | 1.5% | 15 | ≈10.2 s |
 | DAPAS API | per label | 0.941 | 93.2% | 7.3% | 12 | ≈37.5 s |
 | DAPAS API | one text | 0.969 | 92.2% | 8.3% | 6 | ≈11.7 s |
 | DAPAS API | one text + element type | 0.941 | 92.2% | 8.3% | 12 | ≈16.3 s |
@@ -189,18 +190,18 @@ from run to run; for DAPAS they include the network.
 **The 0.5% is really 0.** It is one name that is fully masked ("Elke Van de Velde"), but "de" also appears elsewhere in
 the same sentence ("van de waarborg"), so our measurement counts it as left behind. Even perfect masking would score 0.5%.
 
-- **The bigger vocabulary (lg)** mostly means fewer false alarms, at the same speed. It also recognizes
+- **The bigger vocabulary (spaCy lg)** mostly means fewer false alarms, at the same speed. It also recognizes
   `Tom - Burgerzaken` as a person, even inside a story.
-- **The careful reader (transformer)** leaves the least personal data behind of the three when it checks **label by label**: 0.5%.
+- **The careful reader (BERTje transformer)** leaves the least personal data behind of the three when it checks **label by label**: 0.5%.
   It finds names the others miss (`Doorsturen naar Lander Yilmaz`). The price: it is about 10× slower without a
   graphics card.
-- **Giving the transformer the whole diagram at once does not help it.** One text is about 3–4× faster for it too,
+- **Giving the BERTje transformer the whole diagram at once does not help it.** One text is about 3–4× faster for it too,
   but it raises many more false alarms (14 instead of 5): between other lines, lane and role names like "Burger",
   "Brandweer" and "Melder", and even the title "dhr." in "dhr. Janssens", look like persons to it. More personal data
   is also left behind (1.5% instead of 0.5%). The story does not change that.
-- **So the "whole diagram" idea works best with lg**: no false alarms in one text, and the story covers the most of
+- **So the "whole diagram" idea works best with spaCy lg**: no false alarms in one text, and the story covers the most of
   all one-text options (97%).
-- **A configuration pitfall:** the transformer splits rare words into pieces ("Huysmans" → "Huys" + "mans"). With the
+- **A configuration pitfall:** the BERTje transformer splits rare words into pieces ("Huysmans" → "Huys" + "mans"). With the
   standard setting, it often forgot the second piece and found only "Annelies" in "Annelies Huysmans". With the right
   setting, it finds the full name. This one setting made the difference between 84% and 95% fully covered.
 
@@ -225,9 +226,9 @@ rijksregisternummers.
   about 3× faster, but misses 2 names. Adding element types, the flow order or the story brings the false alarms back up
   (11 to 15) and finds at most one name more. The differences are small: a few items out of 205.
 - **Its strength is names.** Per label it finds all of them, including names on their own in short labels ("Marleen -
-  Burgerzaken", "Contact Inge (…)", "dhr. Janssens"). The transformer misses 9 that DAPAS finds; md per label finds 8 of
-  those, lg per label 6.
-- **False alarms:** 12 per label, about as many as md (10). Ten of them are system names taken for persons (MAGDA, OCMW,
+  Burgerzaken", "Contact Inge (…)", "dhr. Janssens"). The BERTje transformer misses 9 that DAPAS finds;
+  spaCy md per label finds 8 of those, spaCy lg per label 6.
+- **False alarms:** 12 per label, about as many as spaCy md (10). Ten of them are system names taken for persons (MAGDA, OCMW,
   VDAB, Mercurius).
 
 ---
@@ -238,9 +239,9 @@ There is no single winner. It depends on what matters most:
 
 | If the priority is… | Choose | Because |
 |---|---|---|
-| leaking as little as possible | transformer, per label | nothing really left, but slower (≈1 s per diagram). It misses 9 names on their own; these are masked because the same name is found elsewhere in the diagram |
-| a short, clean review list, cheaply | lg, one text | no false alarms, one check per diagram |
-| a simple step up from today | md (current model), per label, with all improvements | already goes from 60% to 1.5% left |
+| leaking as little as possible | BERTje transformer, per label | nothing really left, but slower (≈1 s per diagram). It misses 9 names on their own; these are masked because the same name is found elsewhere in the diagram |
+| a short, clean review list, cheaply | spaCy lg, one text | no false alarms, one check per diagram |
+| a simple step up from today | spaCy md (current model), per label, with all improvements | already goes from 60% to 1.5% left |
 
 Whatever the choice, **the improvements of section 3 are what make the big difference.** Going from 60% to 1.5% left
 comes from them, not from the model.
@@ -255,8 +256,8 @@ finding names, but leaves all addresses behind, so on its own it is not the best
 - **The test diagrams are made up.** The Belgian recognizers were written in the same experiment as the test
   diagrams, so they "know" the formats used. Real diagrams will be messier. **The most important next step is testing
   on real (anonymized) OPH diagrams.**
-- **Names on their own** ("Marleen - Burgerzaken") are the hardest to *detect* for our models: of 28, md per label
-  misses 2, lg 3 and the transformer 9, against at most 5 of 67 full names and none of the other personal data. They
+- **Names on their own** ("Marleen - Burgerzaken") are the hardest to *detect* for our models: of 28, spaCy md
+  per label misses 2, spaCy lg 3 and the BERTje transformer 9, against at most 5 of 67 full names and none of the other personal data. They
   rarely *leak* (at most 1), because step 11 masks the parts of names found elsewhere in the diagram. DAPAS per label,
   which uses a list of Belgian first names and surnames, misses none.
 
