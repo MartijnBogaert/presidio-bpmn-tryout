@@ -649,29 +649,16 @@ dapas tuned,one text + type,dapas tuned,LICENSE_PLATE,8,,,,1.0,1.0,1.0,,entity,0
 dapas tuned,one text + type,dapas tuned,PERSON,95,,,,0.979,0.979,0.979,,entity,0.032
 dapas tuned,one text + type,dapas tuned,PHONE,21,,,,1.0,1.0,0.952,,entity,0.0
 dapas tuned,one text + type,dapas tuned,RRN,19,,,,1.0,1.0,1.0,,entity,0.0
-dapas tuned + extras,one text + type,dapas tuned + extras,all,205,215.0,12.0,0.944,0.99,0.99,0.985,0.967,overall,0.015
-dapas tuned + extras,one text + type,dapas tuned + extras,documentation,62,62.0,0.0,1.0,1.0,1.0,0.984,1.0,location,0.016
-dapas tuned + extras,one text + type,dapas tuned + extras,name,109,120.0,12.0,0.9,0.991,0.991,0.991,0.943,location,0.009
-dapas tuned + extras,one text + type,dapas tuned + extras,text,34,33.0,0.0,1.0,0.971,0.971,0.971,0.985,location,0.029
-dapas tuned + extras,one text + type,dapas tuned + extras,ADDRESS,14,,,,1.0,1.0,1.0,,entity,0.0
-dapas tuned + extras,one text + type,dapas tuned + extras,DATE_OF_BIRTH,8,,,,1.0,1.0,1.0,,entity,0.0
-dapas tuned + extras,one text + type,dapas tuned + extras,EMAIL,20,,,,1.0,1.0,1.0,,entity,0.0
-dapas tuned + extras,one text + type,dapas tuned + extras,IBAN,12,,,,1.0,1.0,1.0,,entity,0.0
-dapas tuned + extras,one text + type,dapas tuned + extras,KBO,8,,,,1.0,1.0,1.0,,entity,0.0
-dapas tuned + extras,one text + type,dapas tuned + extras,LICENSE_PLATE,8,,,,1.0,1.0,1.0,,entity,0.0
-dapas tuned + extras,one text + type,dapas tuned + extras,PERSON,95,,,,0.979,0.979,0.979,,entity,0.032
-dapas tuned + extras,one text + type,dapas tuned + extras,PHONE,21,,,,1.0,1.0,0.952,,entity,0.0
-dapas tuned + extras,one text + type,dapas tuned + extras,RRN,19,,,,1.0,1.0,1.0,,entity,0.0
-"dapas tuned + extras, per label",per element,"dapas tuned + extras, per label",all,205,217.0,12.0,0.945,1.0,1.0,0.995,0.972,overall,0.005
-"dapas tuned + extras, per label",per element,"dapas tuned + extras, per label",documentation,62,62.0,0.0,1.0,1.0,1.0,0.984,1.0,location,0.016
-"dapas tuned + extras, per label",per element,"dapas tuned + extras, per label",name,109,121.0,12.0,0.901,1.0,1.0,1.0,0.948,location,0.0
-"dapas tuned + extras, per label",per element,"dapas tuned + extras, per label",text,34,34.0,0.0,1.0,1.0,1.0,1.0,1.0,location,0.0
-"dapas tuned + extras, per label",per element,"dapas tuned + extras, per label",ADDRESS,14,,,,1.0,1.0,1.0,,entity,0.0
-"dapas tuned + extras, per label",per element,"dapas tuned + extras, per label",DATE_OF_BIRTH,8,,,,1.0,1.0,1.0,,entity,0.0
-"dapas tuned + extras, per label",per element,"dapas tuned + extras, per label",EMAIL,20,,,,1.0,1.0,1.0,,entity,0.0
-"dapas tuned + extras, per label",per element,"dapas tuned + extras, per label",IBAN,12,,,,1.0,1.0,1.0,,entity,0.0
-"dapas tuned + extras, per label",per element,"dapas tuned + extras, per label",KBO,8,,,,1.0,1.0,1.0,,entity,0.0
-"dapas tuned + extras, per label",per element,"dapas tuned + extras, per label",LICENSE_PLATE,8,,,,1.0,1.0,1.0,,entity,0.0
-"dapas tuned + extras, per label",per element,"dapas tuned + extras, per label",PERSON,95,,,,1.0,1.0,1.0,,entity,0.011
-"dapas tuned + extras, per label",per element,"dapas tuned + extras, per label",PHONE,21,,,,1.0,1.0,0.952,,entity,0.0
-"dapas tuned + extras, per label",per element,"dapas tuned + extras, per label",RRN,19,,,,1.0,1.0,1.0,,entity,0.0
+"dapas tuned, per label",per element,"dapas tuned, per label",all,205,204.0,12.0,0.941,0.937,0.932,0.927,0.939,overall,0.073
+"dapas tuned, per label",per element,"dapas tuned, per label",documentation,62,56.0,0.0,1.0,0.903,0.903,0.887,0.949,location,0.113
+"dapas tuned, per label",per element,"dapas tuned, per label",name,109,117.0,12.0,0.897,0.963,0.963,0.963,0.929,location,0.037
+"dapas tuned, per label",per element,"dapas tuned, per label",text,34,31.0,0.0,1.0,0.912,0.882,0.882,0.954,location,0.118
+"dapas tuned, per label",per element,"dapas tuned, per label",ADDRESS,14,,,,0.071,0.0,0.0,,entity,1.0
+"dapas tuned, per label",per element,"dapas tuned, per label",DATE_OF_BIRTH,8,,,,1.0,1.0,1.0,,entity,0.0
+"dapas tuned, per label",per element,"dapas tuned, per label",EMAIL,20,,,,1.0,1.0,1.0,,entity,0.0
+"dapas tuned, per label",per element,"dapas tuned, per label",IBAN,12,,,,1.0,1.0,1.0,,entity,0.0
+"dapas tuned, per label",per element,"dapas tuned, per label",KBO,8,,,,1.0,1.0,1.0,,entity,0.0
+"dapas tuned, per label",per element,"dapas tuned, per label",LICENSE_PLATE,8,,,,1.0,1.0,1.0,,entity,0.0
+"dapas tuned, per label",per element,"dapas tuned, per label",PERSON,95,,,,1.0,1.0,1.0,,entity,0.011
+"dapas tuned, per label",per element,"dapas tuned, per label",PHONE,21,,,,1.0,1.0,0.952,,entity,0.0
+"dapas tuned, per label",per element,"dapas tuned, per label",RRN,19,,,,1.0,1.0,1.0,,entity,0.0

@@ -161,24 +161,23 @@ Results with all improvements switched on:
 | Model | How the text is given | Precision | Fully covered | **Left after anonymizing** | False alarms | Time for 20 diagrams |
 |---|---|---|---|---|---|---|
 | md | per label | 0.953 | 98.0% | 1.5% | 10 | ≈1.9 s |
-| md | one text | 0.990 | 94.1% | 2.0% | 2 | ≈0.6 s |
+| md | one text | 0.990 | 94.1% | 2.0% | 2 | ≈0.5 s |
 | md | one text + element type | 0.980 | 96.1% | 2.4% | 4 | ≈0.6 s |
 | md | flow order | 0.980 | 96.1% | 2.4% | 4 | ≈0.6 s |
 | md | story | 0.961 | 95.6% | 2.4% | 8 | ≈0.7 s |
-| lg | per label | 0.990 | 96.1% | 2.0% | 2 | ≈2.5 s |
-| lg | one text | 1.000 | 95.6% | 2.0% | 0 | ≈0.6 s |
+| lg | per label | 0.990 | 96.1% | 2.0% | 2 | ≈2.3 s |
+| lg | one text | 1.000 | 95.6% | 2.0% | 0 | ≈0.5 s |
 | lg | one text + element type | 0.980 | 96.1% | 2.4% | 4 | ≈0.6 s |
 | lg | flow order | 0.980 | 96.1% | 2.4% | 4 | ≈0.6 s |
-| lg | story | 0.985 | 97.1% | 2.4% | 3 | ≈0.8 s |
-| transformer | per label | 0.975 | 95.6% | **0.5%** | 5 | ≈23.3 s |
-| transformer | one text | 0.933 | 94.6% | 1.5% | 14 | ≈6.9 s |
-| transformer | one text + element type | 0.930 | 95.6% | 1.5% | 15 | ≈9.5 s |
-| transformer | flow order | 0.900 | 95.6% | 1.0% | 22 | ≈9.0 s |
+| lg | story | 0.985 | 97.1% | 2.4% | 3 | ≈0.7 s |
+| transformer | per label | 0.975 | 95.6% | **0.5%** | 5 | ≈21.5 s |
+| transformer | one text | 0.933 | 94.6% | 1.5% | 14 | ≈6.5 s |
+| transformer | one text + element type | 0.930 | 95.6% | 1.5% | 15 | ≈8.8 s |
+| transformer | flow order | 0.900 | 95.6% | 1.0% | 22 | ≈9.3 s |
 | transformer | story | 0.929 | 94.1% | 1.5% | 15 | ≈10.2 s |
-| DAPAS API, defaults | one text + element type | 0.607 | 84.9% | 16.6% | 131 | ≈13.0 s (20 calls) |
+| DAPAS API, defaults | one text + element type | 0.607 | 84.9% | 16.6% | 131 | ≈13.4 s (20 calls) |
 | DAPAS API, tuned | one text + element type | 0.941 | 92.2% | 8.3% | 12 | ≈16.0 s (20 calls) |
-| DAPAS API, tuned + our extras | one text + element type | 0.944 | 99.0% | 1.5% | 12 | ≈16.5 s (20 calls) |
-| DAPAS API, tuned + our extras | per label | 0.945 | **100%** | **0.5%** | 12 | ≈38.6 s (20 calls) |
+| DAPAS API, tuned | per label | 0.941 | 93.2% | 7.3% | 12 | ≈36.9 s (20 calls) |
 
 The three language models were tested with every way of giving the text, with all improvements switched on (step 11). "Flow order"
 is the one text with element types, ordered along the process; "story" is the same order told in sentences (see
@@ -207,29 +206,29 @@ the same sentence ("van de waarborg"), so our measurement counts it as left behi
 ### The DAPAS API
 
 DAPAS is a separate PII service for Dutch text (a large transformer model, GLiNER and pattern recognizers behind one
-API). To keep the number of calls low, it got **one call per diagram**. We tried three setups with the whole diagram
-as one text: its **defaults**; **tuned** for BPMN (only personal-data types, a score threshold of 0.6, our allow-list);
-and **tuned plus our extras** (our address, license-plate and birth-date patterns, and our name handling). The last
-setup was also run **per label**: every label as a separate text, still in one call per diagram.
+API). To keep the number of calls low, it got **one call per diagram**. We tried its **defaults** and a setup **tuned**
+for BPMN (only personal-data types, a score threshold of 0.6, our allow-list), both with the whole diagram as one text.
+The tuned setup was also run **per label**: every label as a separate text, still in one call per diagram. To keep the
+comparison fair, DAPAS is measured on what it finds itself, without any of our own recognizers.
 
-The API was updated between our runs, so these results only hold for the version of **17 December 2026**. An earlier run
-(26 November 2026) left 2.4% behind in the best setup. The update fixed, among other things, phone numbers written with
-a slash (`016/42.81.31`) and case numbers taken for rijksregisternummers.
+The API was updated between our runs, so these results only hold for the version of **17 December 2026**. The update fixed,
+among other things, phone numbers written with a slash (`016/42.81.31`) and case numbers taken for
+rijksregisternummers.
 
-- **Tuned plus our extras, per label, finds everything:** all 205 pieces of personal data are fully covered. No other
-  setup in this experiment does that.
-- **Per label works better than one text**, as for the transformer: it finds slightly more (100% against 99.0%), for the
+- **Tuned, per label, is the best DAPAS setup:** it finds everything except addresses, 191 of the 205 pieces of
+  personal data.
+- **DAPAS has no address type**, so all 14 addresses are left behind (it detects
+  part of one). Our own address pattern finds them all, but it was
+  written for these test diagrams, so the difference will probably be smaller on real addresses.
+- **Per label works better than one text**, as for the transformer: it finds slightly more (93.2% against 92.2%), for the
   same number of calls but about twice the time.
-- **DAPAS has no address type**, so "tuned" misses all 14 addresses; our address pattern in "extras" fills that gap.
-  That pattern was written for these test diagrams, so the gain will be smaller on real addresses.
 - **The defaults don't suit BPMN:** lanes and departments ("Jeugddienst", "Schepencollege") and town names are flagged
   as organisations and places, giving 131 false alarms.
-- **Its strength is the transformer's weak spot:** names on their own in short labels ("Marleen - Burgerzaken",
-  "Contact Inge (…)", "dhr. Janssens"). The transformer misses 9 that DAPAS finds; md per label finds 8 of those, lg per
-  label 6.
-- **Its weak spot is false alarms:** 12 per label, of which 10 are system names taken for persons (MAGDA, OCMW, VDAB,
-  Mercurius). Our acronym rule (step 5) is not used for DAPAS yet. In a separate test it removed 8 of the 12 without
-  missing any personal data, so it is worth adding.
+- **Its strength is names.** Per label it finds all of them, including names on their own in short labels ("Marleen -
+  Burgerzaken", "Contact Inge (…)", "dhr. Janssens"). The transformer misses 9 that DAPAS finds; md per label finds 8 of
+  those, lg per label 6.
+- **False alarms:** 12 per label, about as many as md (10). Ten of them are system names taken for persons (MAGDA, OCMW,
+  VDAB, Mercurius).
 
 ---
 
@@ -239,15 +238,15 @@ There is no single winner. It depends on what matters most:
 
 | If the priority is… | Choose | Because |
 |---|---|---|
-| finding as much as possible | DAPAS, tuned + our extras, per label | finds everything in our test, but the text goes to an external service, and 12 false alarms |
-| leaking as little as possible, without an external service | transformer, per label | nothing really left, but slower (≈1 s per diagram). It misses 9 names on their own; these are masked because the same name is found elsewhere in the diagram |
+| leaking as little as possible | transformer, per label | nothing really left, but slower (≈1 s per diagram). It misses 9 names on their own; these are masked because the same name is found elsewhere in the diagram |
 | a short, clean review list, cheaply | lg, one text | no false alarms, one check per diagram |
 | a simple step up from today | md (current model), per label, with all improvements | already goes from 60% to 1.5% left |
 
 Whatever the choice, **the improvements of section 3 are what make the big difference.** Going from 60% to 1.5% left
-comes from them, not from the model. DAPAS needs them too: without our extras it leaves 8.3% behind.
+comes from them, not from the model.
 
-The best setups differ by only a few items out of 205, so this test cannot show which of them is really better.
+The best setups differ by only a few items out of 205, so this test cannot show which of them is really better. DAPAS is the strongest at
+finding names, but leaves all addresses behind, so on its own it is not the best choice here.
 
 ---
 
