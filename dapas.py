@@ -119,9 +119,9 @@ def available() -> tuple[bool, str]:
 
 
 @cache
-def entities() -> dict:
-    """{"entities": [...all types], "default": [...default subset]} from the live API."""
-    return _request("GET", "/v1/info/entities").json()
+def entities() -> list[str]:
+    """All entity types the live API can detect."""
+    return _request("GET", "/v1/info/entities").json()["entities"]
 
 
 def analyze(text: str, options: dict) -> list[dict]:
