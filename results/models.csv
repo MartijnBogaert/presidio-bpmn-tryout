@@ -623,42 +623,68 @@ transformer,story,11 name parts,LICENSE_PLATE,8,,,,1.0,1.0,1.0,,entity,0.0
 transformer,story,11 name parts,PERSON,95,,,,0.874,0.874,0.874,,entity,0.032
 transformer,story,11 name parts,PHONE,21,,,,1.0,1.0,0.952,,entity,0.0
 transformer,story,11 name parts,RRN,19,,,,1.0,1.0,1.0,,entity,0.0
-dapas defaults,one text + type,dapas defaults,all,205,333.0,131.0,0.607,0.917,0.849,0.863,0.73,overall,0.166
-dapas defaults,one text + type,dapas defaults,documentation,62,76.0,14.0,0.816,0.903,0.806,0.839,0.857,location,0.242
-dapas defaults,one text + type,dapas defaults,name,109,204.0,102.0,0.5,0.899,0.862,0.844,0.643,location,0.138
-dapas defaults,one text + type,dapas defaults,text,34,53.0,15.0,0.717,1.0,0.882,0.971,0.835,location,0.118
-dapas defaults,one text + type,dapas defaults,ADDRESS,14,,,,1.0,0.0,1.0,,entity,1.0
-dapas defaults,one text + type,dapas defaults,DATE_OF_BIRTH,8,,,,0.0,0.0,0.0,,entity,1.0
-dapas defaults,one text + type,dapas defaults,EMAIL,20,,,,1.0,1.0,1.0,,entity,0.0
-dapas defaults,one text + type,dapas defaults,IBAN,12,,,,1.0,1.0,1.0,,entity,0.0
-dapas defaults,one text + type,dapas defaults,KBO,8,,,,1.0,1.0,0.0,,entity,0.0
-dapas defaults,one text + type,dapas defaults,LICENSE_PLATE,8,,,,0.0,0.0,0.0,,entity,1.0
-dapas defaults,one text + type,dapas defaults,PERSON,95,,,,0.989,0.989,0.958,,entity,0.021
-dapas defaults,one text + type,dapas defaults,PHONE,21,,,,1.0,1.0,1.0,,entity,0.0
-dapas defaults,one text + type,dapas defaults,RRN,19,,,,1.0,1.0,1.0,,entity,0.105
-dapas tuned,one text + type,dapas tuned,all,205,202.0,12.0,0.941,0.927,0.922,0.917,0.934,overall,0.083
-dapas tuned,one text + type,dapas tuned,documentation,62,56.0,0.0,1.0,0.903,0.903,0.887,0.949,location,0.113
-dapas tuned,one text + type,dapas tuned,name,109,116.0,12.0,0.897,0.954,0.954,0.954,0.924,location,0.046
-dapas tuned,one text + type,dapas tuned,text,34,30.0,0.0,1.0,0.882,0.853,0.853,0.938,location,0.147
-dapas tuned,one text + type,dapas tuned,ADDRESS,14,,,,0.071,0.0,0.0,,entity,1.0
-dapas tuned,one text + type,dapas tuned,DATE_OF_BIRTH,8,,,,1.0,1.0,1.0,,entity,0.0
-dapas tuned,one text + type,dapas tuned,EMAIL,20,,,,1.0,1.0,1.0,,entity,0.0
-dapas tuned,one text + type,dapas tuned,IBAN,12,,,,1.0,1.0,1.0,,entity,0.0
-dapas tuned,one text + type,dapas tuned,KBO,8,,,,1.0,1.0,1.0,,entity,0.0
-dapas tuned,one text + type,dapas tuned,LICENSE_PLATE,8,,,,1.0,1.0,1.0,,entity,0.0
-dapas tuned,one text + type,dapas tuned,PERSON,95,,,,0.979,0.979,0.979,,entity,0.032
-dapas tuned,one text + type,dapas tuned,PHONE,21,,,,1.0,1.0,0.952,,entity,0.0
-dapas tuned,one text + type,dapas tuned,RRN,19,,,,1.0,1.0,1.0,,entity,0.0
-"dapas tuned, per label",per element,"dapas tuned, per label",all,205,204.0,12.0,0.941,0.937,0.932,0.927,0.939,overall,0.073
-"dapas tuned, per label",per element,"dapas tuned, per label",documentation,62,56.0,0.0,1.0,0.903,0.903,0.887,0.949,location,0.113
-"dapas tuned, per label",per element,"dapas tuned, per label",name,109,117.0,12.0,0.897,0.963,0.963,0.963,0.929,location,0.037
-"dapas tuned, per label",per element,"dapas tuned, per label",text,34,31.0,0.0,1.0,0.912,0.882,0.882,0.954,location,0.118
-"dapas tuned, per label",per element,"dapas tuned, per label",ADDRESS,14,,,,0.071,0.0,0.0,,entity,1.0
-"dapas tuned, per label",per element,"dapas tuned, per label",DATE_OF_BIRTH,8,,,,1.0,1.0,1.0,,entity,0.0
-"dapas tuned, per label",per element,"dapas tuned, per label",EMAIL,20,,,,1.0,1.0,1.0,,entity,0.0
-"dapas tuned, per label",per element,"dapas tuned, per label",IBAN,12,,,,1.0,1.0,1.0,,entity,0.0
-"dapas tuned, per label",per element,"dapas tuned, per label",KBO,8,,,,1.0,1.0,1.0,,entity,0.0
-"dapas tuned, per label",per element,"dapas tuned, per label",LICENSE_PLATE,8,,,,1.0,1.0,1.0,,entity,0.0
-"dapas tuned, per label",per element,"dapas tuned, per label",PERSON,95,,,,1.0,1.0,1.0,,entity,0.011
-"dapas tuned, per label",per element,"dapas tuned, per label",PHONE,21,,,,1.0,1.0,0.952,,entity,0.0
-"dapas tuned, per label",per element,"dapas tuned, per label",RRN,19,,,,1.0,1.0,1.0,,entity,0.0
+dapas,per element,dapas,all,205,204.0,12.0,0.941,0.937,0.932,0.927,0.939,overall,0.073
+dapas,per element,dapas,documentation,62,56.0,0.0,1.0,0.903,0.903,0.887,0.949,location,0.113
+dapas,per element,dapas,name,109,117.0,12.0,0.897,0.963,0.963,0.963,0.929,location,0.037
+dapas,per element,dapas,text,34,31.0,0.0,1.0,0.912,0.882,0.882,0.954,location,0.118
+dapas,per element,dapas,ADDRESS,14,,,,0.071,0.0,0.0,,entity,1.0
+dapas,per element,dapas,DATE_OF_BIRTH,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,per element,dapas,EMAIL,20,,,,1.0,1.0,1.0,,entity,0.0
+dapas,per element,dapas,IBAN,12,,,,1.0,1.0,1.0,,entity,0.0
+dapas,per element,dapas,KBO,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,per element,dapas,LICENSE_PLATE,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,per element,dapas,PERSON,95,,,,1.0,1.0,1.0,,entity,0.011
+dapas,per element,dapas,PHONE,21,,,,1.0,1.0,0.952,,entity,0.0
+dapas,per element,dapas,RRN,19,,,,1.0,1.0,1.0,,entity,0.0
+dapas,one text,dapas,all,205,196.0,6.0,0.969,0.927,0.922,0.917,0.948,overall,0.083
+dapas,one text,dapas,documentation,62,56.0,0.0,1.0,0.903,0.903,0.887,0.949,location,0.113
+dapas,one text,dapas,name,109,109.0,6.0,0.945,0.945,0.945,0.945,0.945,location,0.055
+dapas,one text,dapas,text,34,31.0,0.0,1.0,0.912,0.882,0.882,0.954,location,0.118
+dapas,one text,dapas,ADDRESS,14,,,,0.071,0.0,0.0,,entity,1.0
+dapas,one text,dapas,DATE_OF_BIRTH,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,one text,dapas,EMAIL,20,,,,1.0,1.0,1.0,,entity,0.0
+dapas,one text,dapas,IBAN,12,,,,1.0,1.0,1.0,,entity,0.0
+dapas,one text,dapas,KBO,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,one text,dapas,LICENSE_PLATE,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,one text,dapas,PERSON,95,,,,0.979,0.979,0.979,,entity,0.032
+dapas,one text,dapas,PHONE,21,,,,1.0,1.0,0.952,,entity,0.0
+dapas,one text,dapas,RRN,19,,,,1.0,1.0,1.0,,entity,0.0
+dapas,one text + type,dapas,all,205,202.0,12.0,0.941,0.927,0.922,0.917,0.934,overall,0.083
+dapas,one text + type,dapas,documentation,62,56.0,0.0,1.0,0.903,0.903,0.887,0.949,location,0.113
+dapas,one text + type,dapas,name,109,116.0,12.0,0.897,0.954,0.954,0.954,0.924,location,0.046
+dapas,one text + type,dapas,text,34,30.0,0.0,1.0,0.882,0.853,0.853,0.938,location,0.147
+dapas,one text + type,dapas,ADDRESS,14,,,,0.071,0.0,0.0,,entity,1.0
+dapas,one text + type,dapas,DATE_OF_BIRTH,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,one text + type,dapas,EMAIL,20,,,,1.0,1.0,1.0,,entity,0.0
+dapas,one text + type,dapas,IBAN,12,,,,1.0,1.0,1.0,,entity,0.0
+dapas,one text + type,dapas,KBO,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,one text + type,dapas,LICENSE_PLATE,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,one text + type,dapas,PERSON,95,,,,0.979,0.979,0.979,,entity,0.032
+dapas,one text + type,dapas,PHONE,21,,,,1.0,1.0,0.952,,entity,0.0
+dapas,one text + type,dapas,RRN,19,,,,1.0,1.0,1.0,,entity,0.0
+dapas,flow order,dapas,all,205,201.0,11.0,0.945,0.927,0.922,0.917,0.936,overall,0.083
+dapas,flow order,dapas,documentation,62,56.0,0.0,1.0,0.903,0.903,0.887,0.949,location,0.113
+dapas,flow order,dapas,name,109,115.0,11.0,0.904,0.954,0.954,0.954,0.929,location,0.046
+dapas,flow order,dapas,text,34,30.0,0.0,1.0,0.882,0.853,0.853,0.938,location,0.147
+dapas,flow order,dapas,ADDRESS,14,,,,0.071,0.0,0.0,,entity,1.0
+dapas,flow order,dapas,DATE_OF_BIRTH,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,flow order,dapas,EMAIL,20,,,,1.0,1.0,1.0,,entity,0.0
+dapas,flow order,dapas,IBAN,12,,,,1.0,1.0,1.0,,entity,0.0
+dapas,flow order,dapas,KBO,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,flow order,dapas,LICENSE_PLATE,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,flow order,dapas,PERSON,95,,,,0.979,0.979,0.979,,entity,0.032
+dapas,flow order,dapas,PHONE,21,,,,1.0,1.0,0.952,,entity,0.0
+dapas,flow order,dapas,RRN,19,,,,1.0,1.0,1.0,,entity,0.0
+dapas,story,dapas,all,205,206.0,15.0,0.927,0.932,0.927,0.922,0.929,overall,0.078
+dapas,story,dapas,documentation,62,56.0,0.0,1.0,0.903,0.903,0.887,0.949,location,0.113
+dapas,story,dapas,name,109,119.0,15.0,0.874,0.954,0.954,0.954,0.912,location,0.046
+dapas,story,dapas,text,34,31.0,0.0,1.0,0.912,0.882,0.882,0.954,location,0.118
+dapas,story,dapas,ADDRESS,14,,,,0.071,0.0,0.0,,entity,1.0
+dapas,story,dapas,DATE_OF_BIRTH,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,story,dapas,EMAIL,20,,,,1.0,1.0,1.0,,entity,0.0
+dapas,story,dapas,IBAN,12,,,,1.0,1.0,1.0,,entity,0.0
+dapas,story,dapas,KBO,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,story,dapas,LICENSE_PLATE,8,,,,1.0,1.0,1.0,,entity,0.0
+dapas,story,dapas,PERSON,95,,,,0.989,0.989,0.989,,entity,0.021
+dapas,story,dapas,PHONE,21,,,,1.0,1.0,0.952,,entity,0.0
+dapas,story,dapas,RRN,19,,,,1.0,1.0,1.0,,entity,0.0

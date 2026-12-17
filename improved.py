@@ -70,7 +70,6 @@ class PipelineConfig:
     )
     # "presidio" (all of the above) or "dapas": the external DAPAS API detects instead
     detector: str = "presidio"
-    dapas_setup: str = "defaults"  # see dapas_options()
 
     def __hash__(self):
         return hash(repr(self))
@@ -406,43 +405,26 @@ def detect_text(text: str, cfg: PipelineConfig) -> list:
 # External detector: the DAPAS API (notebook 03)
 ########################################################################
 
-# DAPAS types that are not personal data on their own, left out of the tuned setups
+# DAPAS types that are not personal data on their own, so not requested
 DAPAS_NOT_PERSONAL = {"LOCATION", "ORGANIZATION", "GEMEENTE", "NUMMER", "DATUM", "URL"}
 
 
-def dapas_options(setup: str) -> dict:
-    """The DAPAS API options of a setup: "defaults" or "tuned"."""
+def dapas_options() -> dict:
+    """The DAPAS API options: personal-data types only, a score threshold and our allow-list."""
     import dapas  # only needed when DAPAS is used
 
-    if setup == "defaults":
-        return {}
-    if setup == "tuned":
-        types = [t for t in dapas.entities()["entities"] if t not in DAPAS_NOT_PERSONAL]
-        return {
-            "entities": types,
-            "score_threshold": 0.6,
-            "allow_list": ["stopwords", *load_allow_list()],
-        }
-    raise ValueError(f"unknown DAPAS setup {setup!r}")
+    types = [t for t in dapas.entities() if t not in DAPAS_NOT_PERSONAL]
+    return {
+        "entities": types,
+        "score_threshold": 0.6,
+        "allow_list": ["stopwords", *load_allow_list()],
+    }
 
 
 def dapas_configs() -> dict[str, PipelineConfig]:
-    """The DAPAS setups compared in notebook 03, one call per diagram each."""
-    base = PipelineConfig(
-        detector="dapas",
-        scan_text_elements=True,
-        whole_document=True,
-        document_layout="typed",
-    )
-    tuned = replace(base, name="dapas tuned", dapas_setup="tuned")
-    return {
-        "dapas defaults": replace(base, name="dapas defaults", dapas_setup="defaults"),
-        "dapas tuned": tuned,
-        # every label as its own text, like "per element" for the other models
-        "dapas tuned, per label": replace(
-            tuned, name="dapas tuned, per label", whole_document=False
-        ),
-    }
+    """DAPAS in every input format of INPUT_FORMATS (notebook 03), one API call per diagram each."""
+    base = PipelineConfig(name="dapas", detector="dapas", scan_text_elements=True)
+    return {fmt: replace(base, **switches) for fmt, switches in INPUT_FORMATS.items()}
 
 
 def _detect_dapas(text: str, cfg: PipelineConfig, found: list | None = None) -> list:
@@ -451,7 +433,7 @@ def _detect_dapas(text: str, cfg: PipelineConfig, found: list | None = None) -> 
 
     if found is None:
         STATS["analyze_calls"] += 1
-        found = dapas.analyze(text, dapas_options(cfg.dapas_setup))
+        found = dapas.analyze(text, dapas_options())
     return filter_overlaps(
         [
             {
@@ -715,9 +697,7 @@ def detect_bpmn(xml: str, cfg: PipelineConfig) -> list:
         import dapas
 
         STATS["analyze_calls"] += 1
-        batch = dapas.analyze_many(
-            [t for *_, t in items], dapas_options(cfg.dapas_setup)
-        )
+        batch = dapas.analyze_many([t for *_, t in items], dapas_options())
     detections = []
     for i, (_, element_id, location, text) in enumerate(items):
         found = (
