@@ -8,4 +8,6 @@ matplotlib
 # Notebook 03 (models): transformer NER; torch itself is installed CPU-only by setup.sh
 transformers<5
 spacy-huggingface-pipelines
+# DAPAS API client (dapas.py)
+httpx
 python-dotenv
